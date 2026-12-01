@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://dr0fu4yysha5f"]
+
+[ext_resource type="Script" uid="uid://cuapwmw4km3qp" path="res://Scripts/sign.gd" id="1_sign"]
+[ext_resource type="Texture2D" uid="uid://f0fxt7lnbkml" path="res://Assets/Art/UI/ui_sign.png" id="2_6c32n"]
+[ext_resource type="Texture2D" uid="uid://dmfdgbartvq6l" path="res://icon.svg" id="3_icon"]
+[ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="4_font"]
+
+[sub_resource type="FontVariation" id="FontVariation_value"]
+base_font = ExtResource("4_font")
+opentype_features = {
+1953396077: 1
+}
+
+[node name="Sign" type="Control"]
+custom_minimum_size = Vector2(512, 256)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 512.0
+offset_bottom = 256.0
+mouse_filter = 2
+script = ExtResource("1_sign")
+
+[node name="Plate" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_6c32n")
+expand_mode = 1
+
+[node name="Icon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(256, 128)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.12, 0.22, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = SubResource("FontVariation_value")
+theme_override_font_sizes/font_size = 120
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -37,6 +37,10 @@ var taunt_mode: bool = false # Becomes true when player starts flying above the 
 
 var preloaded_scene = preload("res://Scenes/game.tscn")
 
+# Per-run stats (per-player score, alive time, revives). A fresh one is created in start_game().
+# It is created here too so it can never be null, even before the game starts.
+var run_stats: RunStats = RunStats.new()
+
 # Time freeze FX
 var player_first_death_time_freeze: float = 0.12 # Duration of time freeze after player first dies
 var player_second_death_time_freeze: float = 0.8 # Duration of time freeze after player second dies
@@ -78,7 +82,8 @@ var heart_timer_is_red: bool = true # Color of the player whose death started th
 
 # Menus
 @onready var start_menu: Control = $"../UI/StartMenu"
-@onready var game_over_menu: Control = $"../UI/GameOverMenu"
+@onready var game_over_menu: Control = $"../UI/GameOverMenu" # Classic mode game over screen (unchanged)
+@onready var normal_game_over_menu: NormalGameOverMenu = $"../UI/NormalGameOverMenu" # Normal mode stats screen
 @onready var settings_menu: Control = $"../UI/SettingsMenu"
 
 # Menu things
@@ -95,11 +100,16 @@ signal player_respawned(is_player_1: bool) # A dead player was brought back (rev
 func _ready() -> void:
 	# Hide menus
 	game_over_menu.hide()
+	normal_game_over_menu.hide()
 	taunt_label.hide()
 	settings_menu.hide()
 	
 	# Connect signals
 	settings_menu.get_node("SettingsBackButton").pressed.connect(_on_settings_back_button_pressed)
+	
+	# The normal mode retry button restarts the game just like the classic one.
+	# get_node is used because the menu's own _ready has not run yet at this point.
+	normal_game_over_menu.get_node("RetryButton").pressed.connect(_on_game_over_button_pressed)
 	
 	# Create the heart timer. When it ends, a heart is sent out on the next double/triple pipe.
 	heart_timer = Timer.new()
@@ -113,6 +123,12 @@ func _ready() -> void:
 	
 	# Set version number
 	version_number_text.text = "Version " + ProjectSettings.get_setting("application/config/version")
+
+
+func _process(delta: float) -> void:
+	# Run the stat clocks (alive time of each bird, total time) only while a game is being played
+	if game_state == GameState.PLAYING:
+		run_stats.tick(delta)
 
 
 func _input(event: InputEvent) -> void:
@@ -136,10 +152,15 @@ func _input(event: InputEvent) -> void:
 				restart_game()
 
 
-func on_score_increment() -> void:
+# Called when a bird passes through a pipe gap. body is the bird that crossed.
+func on_score_increment(body: Node2D) -> void:
 	if !taunt_mode:
 		score += 1
 		score_display.update_score(score)
+		
+		# Credit the pipe to the bird that crossed (frozen during taunt mode, like the score)
+		if body is player:
+			run_stats.add_score(body.is_player_1)
 
 
 func on_score_decrease(amount: int) -> void:
@@ -153,6 +174,9 @@ func on_score_decrease(amount: int) -> void:
 func on_player_died(is_player_1: bool) -> void:
 	# Send signal
 	player_died.emit(is_player_1)
+	
+	# Stop this bird's alive clock
+	run_stats.on_player_died(is_player_1)
 	
 	# Check how many players are left
 	dead_players += 1
@@ -181,6 +205,9 @@ func on_player_died(is_player_1: bool) -> void:
 # Every caller must set the mode BEFORE calling this, because game_start is
 # emitted here and the spawner and players read the mode when they receive it.
 func start_game() -> void:
+	# Start a fresh set of stats for this run
+	run_stats = RunStats.new()
+	
 	game_start.emit()
 	start_menu.hide()
 	game_state = GameState.PLAYING
@@ -225,6 +252,9 @@ func on_heart_collected(is_red_heart: bool) -> void:
 	# Safety check: only revive if exactly this bird is dead and the other is alive
 	if not revived.is_dead or survivor.is_dead:
 		return
+	
+	# Restart the revived bird's alive clock and credit the revive to the bird that collected the heart
+	run_stats.on_revive(is_red_heart)
 	
 	# One fewer dead player (goes back to 0, so the next death triggers the speed-up again)
 	dead_players -= 1
@@ -328,6 +358,18 @@ func _on_taunt_timer_timeout() -> void:
 
 
 func _on_game_over_wait_timer_timeout() -> void:
-	game_over_menu.show()
-	game_over_anim_player.play("fade_in") # Play animation
-	game_over_button.grab_focus()
+	# CLASSIC mode keeps the original game over screen exactly as it was
+	if GameModeConfig.current_mode == GameModeConfig.GameMode.CLASSIC:
+		game_over_menu.show()
+		game_over_anim_player.play("fade_in") # Play animation
+		game_over_button.grab_focus()
+		return
+	
+	# NORMAL mode: stop the taunt (it would draw over the signs) and hide the live score
+	# (the Total sign shows it). The cheating penalty still shows on the Total sign.
+	taunt_timer.stop()
+	taunt_label.hide()
+	score_display.hide()
+	
+	# Show the stats screen. Total score is game_manager.score, so it includes any taunt penalty.
+	normal_game_over_menu.show_results(run_stats, score)

@@ -1,0 +1,245 @@
+[gd_scene load_steps=6 format=3 uid="uid://en6xubesnc6i"]
+
+[ext_resource type="Script" uid="uid://c63dbt5hskx4j" path="res://Scripts/normal_game_over_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="2_font"]
+[ext_resource type="PackedScene" uid="uid://dr0fu4yysha5f" path="res://Scenes/sign.tscn" id="3_sign"]
+[ext_resource type="Texture2D" uid="uid://8l3vjaxfrgan" path="res://Assets/Art/Misc/game_icon.png" id="4_ktn20"]
+[ext_resource type="PackedScene" uid="uid://6rgrcwpxyhay" path="res://Scenes/button_trees.tscn" id="4_retry"]
+
+[node name="NormalGameOverMenu" type="Control"]
+z_index = 99
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_menu")
+winner_text_scale = 1.5
+
+[node name="DimRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -864.0
+offset_top = 30.0
+offset_right = 864.0
+offset_bottom = 220.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.95638806, 0.98300654, 0.9999998, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4745098)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 1
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 160
+text = "GAME OVER!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Grid" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColSymbols" type="Control" parent="Grid"]
+anchors_preset = 0
+offset_left = 356.0
+offset_top = 240.0
+offset_right = 868.0
+offset_bottom = 1294.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Grid/ColSymbols"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Signs" type="VBoxContainer" parent="Grid/ColSymbols"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Spacer" type="Control" parent="Grid/ColSymbols/Signs"]
+custom_minimum_size = Vector2(512, 256)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Score" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+mode = 0
+
+[node name="Time" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+mode = 0
+
+[node name="Revives" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+mode = 0
+
+[node name="ColP1" type="Control" parent="Grid"]
+anchors_preset = 0
+offset_left = 908.0
+offset_top = 240.0
+offset_right = 1420.0
+offset_bottom = 1294.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Grid/ColP1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Signs" type="VBoxContainer" parent="Grid/ColP1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+mode = 0
+icon_texture = ExtResource("4_ktn20")
+
+[node name="Score" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Time" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Revives" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="ColP2" type="Control" parent="Grid"]
+anchors_preset = 0
+offset_left = 1460.0
+offset_top = 240.0
+offset_right = 1972.0
+offset_bottom = 1294.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Grid/ColP2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Signs" type="VBoxContainer" parent="Grid/ColP2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+mode = 0
+
+[node name="Score" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Time" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Revives" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="ColTotal" type="Control" parent="Grid"]
+anchors_preset = 0
+offset_left = 2012.0
+offset_top = 240.0
+offset_right = 2524.0
+offset_bottom = 1294.0
+mouse_filter = 2
+
+[node name="Backdrop" type="TextureRect" parent="Grid/ColTotal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Signs" type="VBoxContainer" parent="Grid/ColTotal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Value" parent="Grid/ColTotal/Signs/Header" index="2"]
+text = "TEAM"
+
+[node name="Score" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Time" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="Revives" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
+layout_mode = 2
+
+[node name="RetryButton" parent="." instance=ExtResource("4_retry")]
+layout_mode = 1
+offset_left = 888.0
+offset_top = 514.0
+offset_right = 1400.0
+offset_bottom = 770.0
+text = "RETRY"
+
+[editable path="Grid/ColTotal/Signs/Header"]
