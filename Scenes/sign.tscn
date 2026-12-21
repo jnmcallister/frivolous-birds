@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://dr0fu4yysha5f"]
+[gd_scene load_steps=7 format=3 uid="uid://dr0fu4yysha5f"]
 
 [ext_resource type="Script" uid="uid://cuapwmw4km3qp" path="res://Scripts/sign.gd" id="1_sign"]
 [ext_resource type="Texture2D" uid="uid://f0fxt7lnbkml" path="res://Assets/Art/UI/ui_sign.png" id="2_6c32n"]
+[ext_resource type="Texture2D" uid="uid://bt1kalgpnxti1" path="res://Assets/Art/UI/ui_bar_segment.png" id="2_v8ien"]
 [ext_resource type="Texture2D" uid="uid://dmfdgbartvq6l" path="res://icon.svg" id="3_icon"]
 [ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="4_font"]
 
@@ -19,6 +20,28 @@ offset_right = 512.0
 offset_bottom = 256.0
 mouse_filter = 2
 script = ExtResource("1_sign")
+
+[node name="SignPostLeft" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 64.0
+offset_top = 240.0
+offset_right = 80.0
+offset_bottom = 700.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_v8ien")
+stretch_mode = 1
+
+[node name="SignPostRight" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 416.0
+offset_top = 240.0
+offset_right = 432.0
+offset_bottom = 700.0
+scale = Vector2(2, 2)
+texture = ExtResource("2_v8ien")
+stretch_mode = 1
 
 [node name="Plate" type="TextureRect" parent="."]
 layout_mode = 1

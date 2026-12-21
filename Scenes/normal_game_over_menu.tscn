@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://en6xubesnc6i"]
+[gd_scene load_steps=7 format=3 uid="uid://en6xubesnc6i"]
 
 [ext_resource type="Script" uid="uid://c63dbt5hskx4j" path="res://Scripts/normal_game_over_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="2_font"]
+[ext_resource type="PackedScene" uid="uid://djcgdflrdeblt" path="res://Scenes/sign_bars.tscn" id="3_7wk73"]
 [ext_resource type="PackedScene" uid="uid://dr0fu4yysha5f" path="res://Scenes/sign.tscn" id="3_sign"]
 [ext_resource type="Texture2D" uid="uid://8l3vjaxfrgan" path="res://Assets/Art/Misc/game_icon.png" id="4_ktn20"]
 [ext_resource type="PackedScene" uid="uid://6rgrcwpxyhay" path="res://Scenes/button_trees.tscn" id="4_retry"]
@@ -71,6 +72,13 @@ offset_right = 868.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="sign_bars" parent="Grid/ColSymbols" instance=ExtResource("3_7wk73")]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 280.0
+offset_right = 4.0
+offset_bottom = 280.0
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColSymbols"]
 layout_mode = 1
 anchors_preset = 15
@@ -116,6 +124,9 @@ offset_right = 1420.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="sign_bars" parent="Grid/ColP1" instance=ExtResource("3_7wk73")]
+layout_mode = 1
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP1"]
 layout_mode = 1
 anchors_preset = 15
@@ -158,6 +169,9 @@ offset_right = 1972.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="sign_bars" parent="Grid/ColP2" instance=ExtResource("3_7wk73")]
+layout_mode = 1
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP2"]
 layout_mode = 1
 anchors_preset = 15
@@ -199,6 +213,9 @@ offset_right = 2524.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="sign_bars" parent="Grid/ColTotal" instance=ExtResource("3_7wk73")]
+layout_mode = 1
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColTotal"]
 layout_mode = 1
 anchors_preset = 15
@@ -222,7 +239,7 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 
-[node name="Value" parent="Grid/ColTotal/Signs/Header" index="2"]
+[node name="Value" parent="Grid/ColTotal/Signs/Header" index="4"]
 text = "TEAM"
 
 [node name="Score" parent="Grid/ColTotal/Signs" instance=ExtResource("3_sign")]
