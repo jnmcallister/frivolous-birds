@@ -1,11 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://en6xubesnc6i"]
+[gd_scene load_steps=9 format=3 uid="uid://en6xubesnc6i"]
 
 [ext_resource type="Script" uid="uid://c63dbt5hskx4j" path="res://Scripts/normal_game_over_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="2_font"]
 [ext_resource type="PackedScene" uid="uid://djcgdflrdeblt" path="res://Scenes/sign_bars.tscn" id="3_7wk73"]
 [ext_resource type="PackedScene" uid="uid://dr0fu4yysha5f" path="res://Scenes/sign.tscn" id="3_sign"]
-[ext_resource type="Texture2D" uid="uid://8l3vjaxfrgan" path="res://Assets/Art/Misc/game_icon.png" id="4_ktn20"]
 [ext_resource type="PackedScene" uid="uid://6rgrcwpxyhay" path="res://Scenes/button_trees.tscn" id="4_retry"]
+[ext_resource type="Texture2D" uid="uid://dcspr8bvgymu4" path="res://Assets/Art/UI/ui_icon_heart.png" id="5_7wk73"]
+[ext_resource type="Texture2D" uid="uid://d3twlsd2hurgx" path="res://Assets/Art/UI/ui_icon_red_player.png" id="6_7wk73"]
+[ext_resource type="Texture2D" uid="uid://cp4vr02gp45cv" path="res://Assets/Art/UI/ui_icon_green_player.png" id="7_vsbn3"]
 
 [node name="NormalGameOverMenu" type="Control"]
 z_index = 99
@@ -115,6 +117,7 @@ mode = 0
 [node name="Revives" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
+icon_texture = ExtResource("5_7wk73")
 
 [node name="ColP1" type="Control" parent="Grid"]
 anchors_preset = 0
@@ -150,7 +153,7 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-icon_texture = ExtResource("4_ktn20")
+icon_texture = ExtResource("6_7wk73")
 
 [node name="Score" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
@@ -195,6 +198,7 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
+icon_texture = ExtResource("7_vsbn3")
 
 [node name="Score" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
