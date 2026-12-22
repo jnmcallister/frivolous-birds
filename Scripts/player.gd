@@ -27,6 +27,7 @@ const FAST_FALL_ANIMATION: StringName = &"fast_fall" # Name of the dive squash a
 # Scenes and scripts used by the respawn feature
 const TURKEY_SCENE = preload("res://Scenes/turkey.tscn")
 const KILLZONE_SCRIPT = preload("res://Scripts/killzone.gd")
+const FLASH_SHADER = preload("res://Shaders/flash_shader.gdshader")
 const TURKEY_LOCAL_POSITION: Vector2 = Vector2(0, -50) # Where the turkey sits inside the player (matches player.tscn)
 
 @export var jumpAction: String = "jumpP1"
@@ -36,7 +37,10 @@ const TURKEY_LOCAL_POSITION: Vector2 = Vector2(0, -50) # Where the turkey sits i
 
 # ---- Respawn tuning (editable in the inspector) ----
 @export var immunity_duration: float = 2.5 # Seconds of giraffe immunity after respawning
-@export var blink_interval: float = 0.2 # Seconds between the sprite appearing/disappearing
+@export var flash_interval: float = 0.08 # Seconds between the sprite switching between white and normal
+@export_range(0.0, 1.0) var flash_strength: float = 0.75 # How white a flash is (0 = no change, 1 = solid white)
+@export var flash_warning_time: float = 0.75 # During this many final seconds of immunity, the flashing slows down as a warning
+@export var flash_warning_interval: float = 0.16 # Seconds between switches during the warning
 @export var respawn_hop_factor: float = 0.6 # Fraction of a normal jump used for the hop on respawn
 
 # The values actually used while playing. Chosen from the lists above in on_game_start()
@@ -66,7 +70,9 @@ var was_fast_falling: bool = false # Value of is_fast_falling on the previous ph
 # Immunity state (only used after a respawn)
 var immune: bool = false # While true, giraffes cannot kill this bird (the floor still can)
 var immunity_time_left: float = 0 # Seconds until immunity ends
-var blink_time_left: float = 0 # Seconds until the sprite toggles visibility again
+var flash_time_left: float = 0 # Seconds until the sprite switches between white and normal
+var is_flash_on: bool = false # True while the sprite is currently tinted white
+var flash_material: ShaderMaterial # This bird's own material, so one bird flashing never affects the other
 
 # Camera shake
 var player_jump_shake_intensity: float = 0
@@ -108,6 +114,24 @@ func _ready() -> void:
 	
 	# Add the dive squash animation to the AnimationPlayer
 	add_fast_fall_animation()
+	
+	# Give the sprite its flash material, starting with the flash off
+	setup_flash_material()
+
+
+# Creates the white flash material for this bird. Made in code so each bird gets
+# its own copy (a material saved in player.tscn would be shared by both birds).
+func setup_flash_material() -> void:
+	flash_material = ShaderMaterial.new()
+	flash_material.shader = FLASH_SHADER
+	animated_sprite.material = flash_material
+	set_flash(false)
+
+
+# Turns the white tint on or off
+func set_flash(enabled: bool) -> void:
+	is_flash_on = enabled
+	flash_material.set_shader_parameter("flash_amount", flash_strength if enabled else 0.0)
 
 
 # Builds the "fast_fall" squash animation in code and adds it to the AnimationPlayer's library.
@@ -256,10 +280,10 @@ func on_player_died(killzone_type: KillzoneType) -> void:
 	if immune and killzone_type == KillzoneType.GIRAFFE:
 		return
 	
-	# Mark as dead and cancel any immunity (also un-hides a blinking sprite)
+	# Mark as dead and cancel any immunity (also removes the white tint)
 	is_dead = true
 	immune = false
-	animated_sprite.visible = true
+	set_flash(false)
 	
 	# A dead bird is not diving. Reset so a respawn starts from a clean state.
 	is_fast_falling = false
@@ -337,7 +361,8 @@ func respawn(spawn_position: Vector2) -> void:
 	# spawn point cannot kill the bird in the first frame
 	immune = true
 	immunity_time_left = immunity_duration
-	blink_time_left = blink_interval
+	flash_time_left = flash_interval
+	set_flash(true) # Start white, so immunity is visible right away
 	
 	# Allow movement again, then do a small hop so the bird does not drop straight down.
 	# NOTE: if the fall key is already held, the bird starts diving on the next physics
@@ -361,28 +386,29 @@ func respawn(spawn_position: Vector2) -> void:
 	collision.disabled = false
 
 
-# Counts down immunity and makes the sprite blink. Called every physics frame while immune.
+# Counts down immunity and makes the sprite flash. Called every physics frame while immune.
 func update_immunity(delta: float) -> void:
 	immunity_time_left -= delta
-	blink_time_left -= delta
+	flash_time_left -= delta
 	
 	# Immunity is over
 	if immunity_time_left <= 0:
 		end_immunity()
 		return
 	
-	# Toggle the sprite on and off at a steady interval
-	if blink_time_left <= 0:
-		blink_time_left += blink_interval
-		animated_sprite.visible = not animated_sprite.visible
+	# Switch between white and normal. The switching slows down near the end as a warning.
+	if flash_time_left <= 0:
+		var is_warning: bool = immunity_time_left <= flash_warning_time
+		flash_time_left += flash_warning_interval if is_warning else flash_interval
+		set_flash(not is_flash_on)
 
 
 # Ends immunity. If the bird is inside a giraffe at this moment, it dies on the spot.
 func end_immunity() -> void:
 	immune = false
 	
-	# Make sure the sprite can never get stuck hidden
-	animated_sprite.visible = true
+	# Make sure the sprite can never get stuck white
+	set_flash(false)
 	
 	# Killzones only fire when a body ENTERS them, so a bird that is already inside a
 	# giraffe would never be killed. Check for that overlap once, right now.
