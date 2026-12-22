@@ -11,6 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SignPostLeft" type="TextureRect" parent="."]
+modulate = Color(0.7666196, 0.76661956, 0.76661956, 1)
 layout_mode = 0
 offset_left = 64.0
 offset_right = 80.0
@@ -20,6 +21,7 @@ texture = ExtResource("1_hrb48")
 stretch_mode = 1
 
 [node name="SignPostRight" type="TextureRect" parent="."]
+modulate = Color(0.7666196, 0.76661956, 0.76661956, 1)
 layout_mode = 0
 offset_left = 416.0
 offset_right = 432.0
