@@ -50,6 +50,12 @@ const PREVIEW_CAMERA_ZOOM: float = 0.4
 @export var winner_text_scale: float = 1.3
 ## Seconds the winning text takes to grow
 @export var winner_grow_time: float = 0.15
+## Color of the winning text
+@export var winner_text_color: Color = Color(1.0, 0.85, 0.1)
+## How far (degrees) the winning text rotates each way
+@export var winner_wobble_degrees: float = 5.0
+## Seconds for one full back-and-forth rotation of the winning text
+@export var winner_wobble_period: float = 1.2
 
 @export_group("Fade")
 ## Seconds for the title, dim rectangle and retry button to fade in
@@ -128,7 +134,7 @@ func show_results(stats: RunStats, total_score: int) -> void:
 	for row in ROW_COUNT:
 		for col in COL_COUNT:
 			var cell: StatSign = cell_signs[row][col]
-			cell.reset_text_scale()
+			cell.reset_text()
 			cell.set_text_value(_format_value(row, 0.0))
 	
 	show()
@@ -226,10 +232,10 @@ func _grow_row_winner(row: int) -> void:
 	
 	if p1_units > p2_units:
 		var winner_p1: StatSign = cell_signs[row][COL_P1]
-		winner_p1.grow_text(winner_text_scale, winner_grow_time)
+		winner_p1.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
 	elif p2_units > p1_units:
 		var winner_p2: StatSign = cell_signs[row][COL_P2]
-		winner_p2.grow_text(winner_text_scale, winner_grow_time)
+		winner_p2.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
 	# Equal values: neither grows
 
 

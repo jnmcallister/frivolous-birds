@@ -20,6 +20,8 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_menu")
 winner_text_scale = 1.5
+winner_text_color = Color(1, 0.9875, 0.25, 1)
+winner_wobble_period = 1.3
 
 [node name="DimRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -110,14 +112,32 @@ mouse_filter = 2
 layout_mode = 2
 mode = 0
 
+[node name="Icon" parent="Grid/ColSymbols/Signs/Score" index="3"]
+visible = true
+
+[node name="Value" parent="Grid/ColSymbols/Signs/Score" index="4"]
+visible = false
+
 [node name="Time" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
 
+[node name="Icon" parent="Grid/ColSymbols/Signs/Time" index="3"]
+visible = true
+
+[node name="Value" parent="Grid/ColSymbols/Signs/Time" index="4"]
+visible = false
+
 [node name="Revives" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-icon_texture = ExtResource("5_7wk73")
+
+[node name="Icon" parent="Grid/ColSymbols/Signs/Revives" index="3"]
+visible = true
+texture = ExtResource("5_7wk73")
+
+[node name="Value" parent="Grid/ColSymbols/Signs/Revives" index="4"]
+visible = false
 
 [node name="ColP1" type="Control" parent="Grid"]
 anchors_preset = 0
@@ -153,7 +173,13 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-icon_texture = ExtResource("6_7wk73")
+
+[node name="Icon" parent="Grid/ColP1/Signs/Header" index="3"]
+visible = true
+texture = ExtResource("6_7wk73")
+
+[node name="Value" parent="Grid/ColP1/Signs/Header" index="4"]
+visible = false
 
 [node name="Score" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
@@ -198,7 +224,13 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-icon_texture = ExtResource("7_vsbn3")
+
+[node name="Icon" parent="Grid/ColP2/Signs/Header" index="3"]
+visible = true
+texture = ExtResource("7_vsbn3")
+
+[node name="Value" parent="Grid/ColP2/Signs/Header" index="4"]
+visible = false
 
 [node name="Score" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
@@ -263,4 +295,9 @@ offset_right = 1400.0
 offset_bottom = 770.0
 text = "RETRY"
 
+[editable path="Grid/ColSymbols/Signs/Score"]
+[editable path="Grid/ColSymbols/Signs/Time"]
+[editable path="Grid/ColSymbols/Signs/Revives"]
+[editable path="Grid/ColP1/Signs/Header"]
+[editable path="Grid/ColP2/Signs/Header"]
 [editable path="Grid/ColTotal/Signs/Header"]
