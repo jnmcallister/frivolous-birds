@@ -1,13 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://en6xubesnc6i"]
+[gd_scene load_steps=10 format=3 uid="uid://jsu2jab3ia1u"]
 
 [ext_resource type="Script" uid="uid://c63dbt5hskx4j" path="res://Scripts/normal_game_over_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="2_font"]
-[ext_resource type="PackedScene" uid="uid://djcgdflrdeblt" path="res://Scenes/sign_bars.tscn" id="3_7wk73"]
 [ext_resource type="PackedScene" uid="uid://dr0fu4yysha5f" path="res://Scenes/sign.tscn" id="3_sign"]
 [ext_resource type="PackedScene" uid="uid://6rgrcwpxyhay" path="res://Scenes/button_trees.tscn" id="4_retry"]
 [ext_resource type="Texture2D" uid="uid://dcspr8bvgymu4" path="res://Assets/Art/UI/ui_icon_heart.png" id="5_7wk73"]
 [ext_resource type="Texture2D" uid="uid://d3twlsd2hurgx" path="res://Assets/Art/UI/ui_icon_red_player.png" id="6_7wk73"]
 [ext_resource type="Texture2D" uid="uid://cp4vr02gp45cv" path="res://Assets/Art/UI/ui_icon_green_player.png" id="7_vsbn3"]
+[ext_resource type="AudioStream" uid="uid://cg253xjjl8xw0" path="res://Assets/SFX/countup-01.wav" id="8_no8wt"]
+[ext_resource type="AudioStream" uid="uid://yesjm6kywj7" path="res://Assets/SFX/winner-01.wav" id="9_w6mvj"]
 
 [node name="NormalGameOverMenu" type="Control"]
 z_index = 99
@@ -19,9 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_menu")
-winner_text_scale = 1.5
-winner_text_color = Color(1, 0.9875, 0.25, 1)
-winner_wobble_period = 1.3
+sweep_end_semitones = 0.0
 
 [node name="DimRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -35,7 +34,7 @@ offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.6666667)
+color = Color(0, 0, 0, 0.35)
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 1
@@ -76,13 +75,6 @@ offset_right = 868.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
-[node name="sign_bars" parent="Grid/ColSymbols" instance=ExtResource("3_7wk73")]
-layout_mode = 1
-offset_left = 4.0
-offset_top = 280.0
-offset_right = 4.0
-offset_bottom = 280.0
-
 [node name="Backdrop" type="TextureRect" parent="Grid/ColSymbols"]
 layout_mode = 1
 anchors_preset = 15
@@ -112,32 +104,14 @@ mouse_filter = 2
 layout_mode = 2
 mode = 0
 
-[node name="Icon" parent="Grid/ColSymbols/Signs/Score" index="3"]
-visible = true
-
-[node name="Value" parent="Grid/ColSymbols/Signs/Score" index="4"]
-visible = false
-
 [node name="Time" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
 
-[node name="Icon" parent="Grid/ColSymbols/Signs/Time" index="3"]
-visible = true
-
-[node name="Value" parent="Grid/ColSymbols/Signs/Time" index="4"]
-visible = false
-
 [node name="Revives" parent="Grid/ColSymbols/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-
-[node name="Icon" parent="Grid/ColSymbols/Signs/Revives" index="3"]
-visible = true
-texture = ExtResource("5_7wk73")
-
-[node name="Value" parent="Grid/ColSymbols/Signs/Revives" index="4"]
-visible = false
+icon_texture = ExtResource("5_7wk73")
 
 [node name="ColP1" type="Control" parent="Grid"]
 anchors_preset = 0
@@ -146,9 +120,6 @@ offset_top = 240.0
 offset_right = 1420.0
 offset_bottom = 1294.0
 mouse_filter = 2
-
-[node name="sign_bars" parent="Grid/ColP1" instance=ExtResource("3_7wk73")]
-layout_mode = 1
 
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP1"]
 layout_mode = 1
@@ -173,13 +144,7 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-
-[node name="Icon" parent="Grid/ColP1/Signs/Header" index="3"]
-visible = true
-texture = ExtResource("6_7wk73")
-
-[node name="Value" parent="Grid/ColP1/Signs/Header" index="4"]
-visible = false
+icon_texture = ExtResource("6_7wk73")
 
 [node name="Score" parent="Grid/ColP1/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
@@ -197,9 +162,6 @@ offset_top = 240.0
 offset_right = 1972.0
 offset_bottom = 1294.0
 mouse_filter = 2
-
-[node name="sign_bars" parent="Grid/ColP2" instance=ExtResource("3_7wk73")]
-layout_mode = 1
 
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP2"]
 layout_mode = 1
@@ -224,13 +186,7 @@ theme_override_constants/separation = 10
 [node name="Header" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
 mode = 0
-
-[node name="Icon" parent="Grid/ColP2/Signs/Header" index="3"]
-visible = true
-texture = ExtResource("7_vsbn3")
-
-[node name="Value" parent="Grid/ColP2/Signs/Header" index="4"]
-visible = false
+icon_texture = ExtResource("7_vsbn3")
 
 [node name="Score" parent="Grid/ColP2/Signs" instance=ExtResource("3_sign")]
 layout_mode = 2
@@ -248,9 +204,6 @@ offset_top = 240.0
 offset_right = 2524.0
 offset_bottom = 1294.0
 mouse_filter = 2
-
-[node name="sign_bars" parent="Grid/ColTotal" instance=ExtResource("3_7wk73")]
-layout_mode = 1
 
 [node name="Backdrop" type="TextureRect" parent="Grid/ColTotal"]
 layout_mode = 1
@@ -295,9 +248,13 @@ offset_right = 1400.0
 offset_bottom = 770.0
 text = "RETRY"
 
-[editable path="Grid/ColSymbols/Signs/Score"]
-[editable path="Grid/ColSymbols/Signs/Time"]
-[editable path="Grid/ColSymbols/Signs/Revives"]
-[editable path="Grid/ColP1/Signs/Header"]
-[editable path="Grid/ColP2/Signs/Header"]
+[node name="CountSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_no8wt")
+bus = &"sfx"
+
+[node name="WinnerSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_w6mvj")
+max_polyphony = 3
+bus = &"sfx"
+
 [editable path="Grid/ColTotal/Signs/Header"]

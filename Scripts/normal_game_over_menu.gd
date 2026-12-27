@@ -57,6 +57,17 @@ const PREVIEW_CAMERA_ZOOM: float = 0.4
 ## Seconds for one full back-and-forth rotation of the winning text
 @export var winner_wobble_period: float = 1.2
 
+@export_group("Sound")
+## Pitch (in semitones) at the start of each row's sweep. 0 is the file's own pitch, -12 is one octave down.
+@export var sweep_start_semitones: float = -12.0
+## Pitch (in semitones) at the end of each row's sweep. +12 is one octave up.
+@export var sweep_end_semitones: float = 7.0
+## Seconds the sweep fades out at the end of each row and fades in at the start of the next one,
+## so every row sounds like its own beat. This comes out of the row's time, it does not add any.
+@export var sweep_gap_time: float = 0.04
+## Volume of the sweep while it plays (dB)
+@export var sweep_volume_db: float = -6.0
+
 @export_group("Fade")
 ## Seconds for the title, dim rectangle and retry button to fade in
 @export var fade_time: float = 0.25
@@ -74,6 +85,10 @@ const PREVIEW_CAMERA_ZOOM: float = 0.4
 @onready var dim_rect: ColorRect = $DimRect
 @onready var title: Label = $Title
 @onready var retry_button: Button = $RetryButton
+
+# Sounds. Put your audio files on these two nodes in normal_game_over_menu.tscn.
+@onready var count_sound: AudioStreamPlayer = $CountSound # Looping tone that sweeps up during each row
+@onready var winner_sound: AudioStreamPlayer = $WinnerSound # One-shot when a winning text turns yellow
 
 # The four columns, left to right (symbols, P1, P2, total)
 @onready var columns: Array = [$Grid/ColSymbols, $Grid/ColP1, $Grid/ColP2, $Grid/ColTotal]
@@ -95,6 +110,8 @@ var elapsed: float = 0.0 # Seconds since show_results()
 var pop_in_duration: float = 0.0 # Seconds until the last column has landed
 var p1_skipped: bool = false # Player 1 pressed jump during the count-up
 var p2_skipped: bool = false # Player 2 pressed jump during the count-up
+var sweeping: bool = false # True while the count sound is playing
+var sweep_fade_tween: Tween # Fades the count sound out when the count-up ends or is skipped
 
 
 func _ready() -> void:
@@ -126,6 +143,11 @@ func show_results(stats: RunStats, total_score: int) -> void:
 	elapsed = 0.0
 	p1_skipped = false
 	p2_skipped = false
+	
+	# Silence anything left over from an earlier run of the sequence
+	_kill_sweep_fade()
+	count_sound.stop()
+	sweeping = false
 	
 	# The pop-in ends when the last column has finished sliding
 	pop_in_duration = (columns.size() - 1) * column_delay + slide_time
@@ -221,7 +243,11 @@ func _process(delta: float) -> void:
 			all_finished = false
 	
 	if all_finished:
+		# Everything is final (finished normally, or both players skipped), so end the sound
 		running = false
+		_stop_sweep()
+	else:
+		_update_sweep(count_clock, safe_count_time)
 
 
 # Makes the text bigger on the player cell with the higher stat in this row.
@@ -233,9 +259,11 @@ func _grow_row_winner(row: int) -> void:
 	if p1_units > p2_units:
 		var winner_p1: StatSign = cell_signs[row][COL_P1]
 		winner_p1.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
+		_play_winner_sound()
 	elif p2_units > p1_units:
 		var winner_p2: StatSign = cell_signs[row][COL_P2]
 		winner_p2.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
+		_play_winner_sound()
 	# Equal values: neither grows
 
 
@@ -253,6 +281,58 @@ func _display_units(row: int, value: float) -> int:
 	if row == ROW_TIME:
 		return roundi(value * 10.0)
 	return roundi(value)
+
+
+# Plays the one-shot sound for a winning text. If several winners appear in the same
+# frame (both players skipped), the player's max_polyphony lets them layer.
+func _play_winner_sound() -> void:
+	if winner_sound.stream:
+		winner_sound.play()
+
+
+# Drives the looping count sound. Called every frame while the count-up runs.
+# Each row gets its own sweep: the pitch follows the same ease-out curve as the numbers,
+# then the volume dips at the row boundary so the three rows sound like three beats.
+func _update_sweep(count_clock: float, safe_count_time: float) -> void:
+	# Start the loop on the first frame of the count-up
+	if not sweeping:
+		sweeping = true
+		_kill_sweep_fade()
+		if count_sound.stream:
+			count_sound.play()
+	
+	# Which row is counting, and how far through its time it is
+	var active_row: int = clampi(floori(count_clock / safe_count_time), 0, ROW_COUNT - 1)
+	var row_time: float = count_clock - active_row * safe_count_time
+	var progress: float = clampf(row_time / safe_count_time, 0.0, 1.0)
+	
+	# Pitch: interpolate in semitones (pitch is logarithmic), then convert to a pitch scale
+	var eased: float = 1.0 - pow(1.0 - progress, 3.0)
+	var semitones: float = lerpf(sweep_start_semitones, sweep_end_semitones, eased)
+	count_sound.pitch_scale = pow(2.0, semitones / 12.0)
+	
+	# Volume: fade in at the start of the row and out at the end, which makes the dip between rows
+	var safe_gap: float = maxf(sweep_gap_time, 0.001)
+	var fade_in: float = clampf(row_time / safe_gap, 0.0, 1.0)
+	var fade_out: float = clampf((safe_count_time - row_time) / safe_gap, 0.0, 1.0)
+	count_sound.volume_db = sweep_volume_db + linear_to_db(maxf(fade_in * fade_out, 0.0001))
+
+
+# Ends the count sound with a very short fade, so stopping (including a skip) never clicks
+func _stop_sweep() -> void:
+	if not sweeping:
+		return
+	sweeping = false
+	_kill_sweep_fade()
+	sweep_fade_tween = create_tween()
+	sweep_fade_tween.tween_property(count_sound, "volume_db", -80.0, maxf(sweep_gap_time, 0.01))
+	sweep_fade_tween.tween_callback(count_sound.stop)
+
+
+# Cancels a running sweep fade so it cannot fight a new sound
+func _kill_sweep_fade() -> void:
+	if sweep_fade_tween and sweep_fade_tween.is_valid():
+		sweep_fade_tween.kill()
 
 
 # Preview mode: runs only when this scene is started alone with F6.
