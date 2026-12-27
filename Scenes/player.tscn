@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://daajos2gmdvfu"]
+[gd_scene load_steps=26 format=3 uid="uid://daajos2gmdvfu"]
 
 [ext_resource type="Script" uid="uid://ctni680jrjmne" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://c57maji1j8c1l" path="res://Scenes/player_explosion.tscn" id="3_6t5aa"]
@@ -8,9 +8,14 @@
 [ext_resource type="AudioStream" uid="uid://dfn776cfryiwb" path="res://Assets/SFX/bird_death-01.wav" id="6_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://bxojq15jskis8" path="res://Assets/SFX/flap-01.wav" id="7_8erm5"]
 [ext_resource type="AudioStream" uid="uid://ckldgu45fa1mw" path="res://Assets/SFX/flap-02.wav" id="8_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://b5l56gptu5723" path="res://Assets/SFX/flap-03.wav" id="9_fd4e3"]
 [ext_resource type="AudioStream" uid="uid://dx114y4c10jys" path="res://Assets/SFX/bird_hit-01.wav" id="9_gymyn"]
 [ext_resource type="AudioStream" uid="uid://c17n4f76c5kwc" path="res://Assets/SFX/bird_hit-02.wav" id="10_pu2lt"]
+[ext_resource type="AudioStream" uid="uid://dxh3epek6aiea" path="res://Assets/SFX/flap-04.wav" id="10_qqcod"]
+[ext_resource type="AudioStream" uid="uid://dx85f5bujufkl" path="res://Assets/SFX/flap-05.wav" id="11_igrcy"]
 [ext_resource type="AudioStream" uid="uid://c3i6mh24llws4" path="res://Assets/SFX/bird_hit-03.wav" id="11_ukyrk"]
+[ext_resource type="AudioStream" uid="uid://cyob2ruy2woll" path="res://Assets/SFX/flap-06.wav" id="12_fs7ks"]
+[ext_resource type="AudioStream" uid="uid://bwc7xl4eui4eq" path="res://Assets/SFX/flap-07.wav" id="13_l6n3p"]
 
 [sub_resource type="Animation" id="Animation_tx1dd"]
 length = 0.001
@@ -96,9 +101,14 @@ stream_1/volume = 0.0
 playback_mode = 1
 random_pitch = 1.2
 random_volume_offset_db = 1.0
-streams_count = 2
+streams_count = 7
 stream_0/stream = ExtResource("7_8erm5")
 stream_1/stream = ExtResource("8_f1ek2")
+stream_2/stream = ExtResource("9_fd4e3")
+stream_3/stream = ExtResource("10_qqcod")
+stream_4/stream = ExtResource("11_igrcy")
+stream_5/stream = ExtResource("12_fs7ks")
+stream_6/stream = ExtResource("13_l6n3p")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7dp3o"]
 random_pitch = 1.1
@@ -143,6 +153,7 @@ bus = &"sfx"
 
 [node name="FlapSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_tx1dd")
+volume_db = 3.0
 bus = &"sfx"
 
 [node name="CollideSound" type="AudioStreamPlayer" parent="."]
