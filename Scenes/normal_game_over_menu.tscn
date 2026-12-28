@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://jsu2jab3ia1u"]
+[gd_scene load_steps=13 format=3 uid="uid://jsu2jab3ia1u"]
 
 [ext_resource type="Script" uid="uid://c63dbt5hskx4j" path="res://Scripts/normal_game_over_menu.gd" id="1_menu"]
 [ext_resource type="FontFile" uid="uid://cwunrv3x25417" path="res://Assets/Fonts/Blue Highway Bd.otf" id="2_font"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://6wcpwf27h0s2" path="res://Assets/Art/UI/ui_icon_stopwatch.png" id="4_w6mvj"]
 [ext_resource type="Texture2D" uid="uid://dcspr8bvgymu4" path="res://Assets/Art/UI/ui_icon_heart.png" id="5_7wk73"]
 [ext_resource type="Texture2D" uid="uid://d3twlsd2hurgx" path="res://Assets/Art/UI/ui_icon_red_player.png" id="6_7wk73"]
+[ext_resource type="PackedScene" uid="uid://djcgdflrdeblt" path="res://Scenes/sign_bars.tscn" id="7_1juei"]
 [ext_resource type="Texture2D" uid="uid://cp4vr02gp45cv" path="res://Assets/Art/UI/ui_icon_green_player.png" id="7_vsbn3"]
 [ext_resource type="AudioStream" uid="uid://dw4xu6u38l0ih" path="res://Assets/SFX/countup-03.wav" id="8_no8wt"]
 [ext_resource type="AudioStream" uid="uid://yesjm6kywj7" path="res://Assets/SFX/winner-01.wav" id="9_w6mvj"]
@@ -39,7 +40,7 @@ offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.35)
+color = Color(0, 0, 0, 0.6666667)
 
 [node name="Title" type="Label" parent="."]
 layout_mode = 1
@@ -79,6 +80,11 @@ offset_top = 240.0
 offset_right = 868.0
 offset_bottom = 1294.0
 mouse_filter = 2
+
+[node name="SignBars" parent="Grid/ColSymbols" instance=ExtResource("7_1juei")]
+layout_mode = 1
+offset_top = 266.0
+offset_bottom = 266.0
 
 [node name="Backdrop" type="TextureRect" parent="Grid/ColSymbols"]
 layout_mode = 1
@@ -128,6 +134,9 @@ offset_right = 1420.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="SignBars" parent="Grid/ColP1" instance=ExtResource("7_1juei")]
+layout_mode = 1
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP1"]
 layout_mode = 1
 anchors_preset = 15
@@ -170,6 +179,9 @@ offset_right = 1972.0
 offset_bottom = 1294.0
 mouse_filter = 2
 
+[node name="SignBars" parent="Grid/ColP2" instance=ExtResource("7_1juei")]
+layout_mode = 1
+
 [node name="Backdrop" type="TextureRect" parent="Grid/ColP2"]
 layout_mode = 1
 anchors_preset = 15
@@ -211,6 +223,9 @@ offset_top = 240.0
 offset_right = 2524.0
 offset_bottom = 1294.0
 mouse_filter = 2
+
+[node name="SignBars" parent="Grid/ColTotal" instance=ExtResource("7_1juei")]
+layout_mode = 1
 
 [node name="Backdrop" type="TextureRect" parent="Grid/ColTotal"]
 layout_mode = 1
