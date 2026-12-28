@@ -294,12 +294,7 @@ func _play_winner_sound() -> void:
 # Each row gets its own sweep: the pitch follows the same ease-out curve as the numbers,
 # then the volume dips at the row boundary so the three rows sound like three beats.
 func _update_sweep(count_clock: float, safe_count_time: float) -> void:
-	# Start the loop on the first frame of the count-up
-	if not sweeping:
-		sweeping = true
-		_kill_sweep_fade()
-		if count_sound.stream:
-			count_sound.play()
+	# (The loop is started at the end of this function, once pitch and volume are set)
 	
 	# Which row is counting, and how far through its time it is
 	var active_row: int = clampi(floori(count_clock / safe_count_time), 0, ROW_COUNT - 1)
@@ -315,7 +310,21 @@ func _update_sweep(count_clock: float, safe_count_time: float) -> void:
 	var safe_gap: float = maxf(sweep_gap_time, 0.001)
 	var fade_in: float = clampf(row_time / safe_gap, 0.0, 1.0)
 	var fade_out: float = clampf((safe_count_time - row_time) / safe_gap, 0.0, 1.0)
-	count_sound.volume_db = sweep_volume_db + linear_to_db(maxf(fade_in * fade_out, 0.0001))
+	var gain: float = fade_in * fade_out
+	
+	# A row whose total is 0 stays silent (the row still takes its normal time)
+	if _display_units(active_row, final_values[active_row][COL_TOTAL]) == 0:
+		gain = 0.0
+	
+	count_sound.volume_db = sweep_volume_db + linear_to_db(maxf(gain, 0.0001))
+	
+	# Start the loop on the first frame of the count-up. This comes after pitch and volume
+	# are set, so the sound never starts for a moment at full volume.
+	if not sweeping:
+		sweeping = true
+		_kill_sweep_fade()
+		if count_sound.stream:
+			count_sound.play()
 
 
 # Ends the count sound with a very short fade, so stopping (including a skip) never clicks

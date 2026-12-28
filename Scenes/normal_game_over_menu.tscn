@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dcspr8bvgymu4" path="res://Assets/Art/UI/ui_icon_heart.png" id="5_7wk73"]
 [ext_resource type="Texture2D" uid="uid://d3twlsd2hurgx" path="res://Assets/Art/UI/ui_icon_red_player.png" id="6_7wk73"]
 [ext_resource type="Texture2D" uid="uid://cp4vr02gp45cv" path="res://Assets/Art/UI/ui_icon_green_player.png" id="7_vsbn3"]
-[ext_resource type="AudioStream" uid="uid://cg253xjjl8xw0" path="res://Assets/SFX/countup-01.wav" id="8_no8wt"]
+[ext_resource type="AudioStream" uid="uid://dw4xu6u38l0ih" path="res://Assets/SFX/countup-03.wav" id="8_no8wt"]
 [ext_resource type="AudioStream" uid="uid://yesjm6kywj7" path="res://Assets/SFX/winner-01.wav" id="9_w6mvj"]
 
 [node name="NormalGameOverMenu" type="Control"]
