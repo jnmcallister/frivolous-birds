@@ -33,7 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://bvr7er31ox6xs" path="res://Assets/Art/UI/ui_tutorial_green.png" id="20_vm72l"]
 [ext_resource type="Texture2D" uid="uid://ctlfxehw5v35e" path="res://Assets/Art/UI/ui_logo.png" id="26_mucmn"]
 [ext_resource type="PackedScene" uid="uid://neagkosswn5c" path="res://Scenes/button_classic.tscn" id="27_clsbtn"]
-[ext_resource type="PackedScene" path="res://Scenes/normal_game_over_menu.tscn" id="34_xe308"]
+[ext_resource type="PackedScene" uid="uid://jsu2jab3ia1u" path="res://Scenes/normal_game_over_menu.tscn" id="34_xe308"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1l0tm"]
 normal = Vector2(0, 1)
@@ -84,6 +84,7 @@ unique_name_in_owner = true
 [node name="GameManager" type="Node2D" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_wowpa")
+respawn_vertical_offset = 500.0
 
 [node name="GameOverSound" type="AudioStreamPlayer" parent="GameManager"]
 stream = ExtResource("3_tgy6u")
