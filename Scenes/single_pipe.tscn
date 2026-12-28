@@ -14,7 +14,7 @@ size = Vector2(20, 2000)
 
 [node name="PipeSegment" parent="PipeSegmentHolder" instance=ExtResource("2_jh3dr")]
 texture = ExtResource("3_jh3dr")
-scale_factor = 5.0
+scale_factor = 4.4
 
 [node name="PipeScoreArea" parent="PipeSegmentHolder" instance=ExtResource("3_3yyca")]
 

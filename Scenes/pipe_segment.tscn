@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://hr30d2nr7lf" path="res://Assets/Art/Misc/prot_test_square.png" id="4_2864p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o3coq"]
-size = Vector2(128, 128)
+size = Vector2(90, 128)
 
 [node name="PipeSegment" type="Sprite2D"]
 z_index = 1
@@ -20,8 +20,10 @@ script = ExtResource("2_iw5jf")
 [node name="Killzone" parent="." instance=ExtResource("1_8gu0t")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]
+position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_o3coq")
 
 [node name="DebugCollisionSprite" type="Sprite2D" parent="Killzone/CollisionShape2D"]
 visible = false
+scale = Vector2(0.703125, 1)
 texture = ExtResource("4_2864p")

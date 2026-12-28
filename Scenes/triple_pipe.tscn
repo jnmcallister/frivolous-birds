@@ -21,6 +21,7 @@ texture = ExtResource("5_0s6ou")
 scale_factor = 5.0
 
 [node name="MiddleSegment" parent="PipeSegmentHolder" instance=ExtResource("5_5y6gr")]
+scale_factor = 2.6
 
 [node name="BottomSegment" parent="PipeSegmentHolder" instance=ExtResource("5_5y6gr")]
 position = Vector2(0, 950)
