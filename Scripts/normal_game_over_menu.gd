@@ -50,8 +50,12 @@ const PREVIEW_CAMERA_ZOOM: float = 0.4
 @export var winner_text_scale: float = 1.3
 ## Seconds the winning text takes to grow
 @export var winner_grow_time: float = 0.15
-## Color of the winning text
-@export var winner_text_color: Color = Color(1.0, 0.85, 0.1)
+## Color of the winning text on the score row
+@export var winner_color_score: Color = Color(1.0, 0.85, 0.1)
+## Color of the winning text on the time row
+@export var winner_color_time: Color = Color(0.2, 0.9, 1.0)
+## Color of the winning text on the revives row
+@export var winner_color_revives: Color = Color(1.0, 0.45, 0.75)
 ## How far (degrees) the winning text rotates each way
 @export var winner_wobble_degrees: float = 5.0
 ## Seconds for one full back-and-forth rotation of the winning text
@@ -258,13 +262,24 @@ func _grow_row_winner(row: int) -> void:
 	
 	if p1_units > p2_units:
 		var winner_p1: StatSign = cell_signs[row][COL_P1]
-		winner_p1.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
+		winner_p1.highlight_text(winner_text_scale, winner_grow_time, _winner_color(row), winner_wobble_degrees, winner_wobble_period)
 		_play_winner_sound()
 	elif p2_units > p1_units:
 		var winner_p2: StatSign = cell_signs[row][COL_P2]
-		winner_p2.highlight_text(winner_text_scale, winner_grow_time, winner_text_color, winner_wobble_degrees, winner_wobble_period)
+		winner_p2.highlight_text(winner_text_scale, winner_grow_time, _winner_color(row), winner_wobble_degrees, winner_wobble_period)
 		_play_winner_sound()
 	# Equal values: neither grows
+
+
+# Returns the highlight color for the winner of the given row
+func _winner_color(row: int) -> Color:
+	match row:
+		ROW_SCORE:
+			return winner_color_score
+		ROW_TIME:
+			return winner_color_time
+		_:
+			return winner_color_revives
 
 
 # Turns a value into the text shown on its sign. Time has one decimal and an "s",

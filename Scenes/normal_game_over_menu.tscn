@@ -22,7 +22,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_menu")
-winner_text_color = Color(0.96, 0.93376, 0.1728, 1)
+winner_color_score = Color(0.9607843, 0.93333334, 0.17254902, 1)
+winner_color_time = Color(0.3528, 0.80229336, 0.98, 1)
+winner_color_revives = Color(0.9529412, 0.6901961, 0.80784315, 1)
 sweep_end_semitones = 0.0
 
 [node name="DimRect" type="ColorRect" parent="."]
