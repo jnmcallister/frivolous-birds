@@ -90,6 +90,8 @@ var player_death_shake_time: float = 0.8
 
 # Audio
 @onready var death_sound: AudioStreamPlayer = $DeathSound
+# Muffled version of DeathSound, used when a bird hits the snow in NORMAL mode
+@onready var snow_death_sound: AudioStreamPlayer = $SnowDeathSound
 @onready var flap_sound: AudioStreamPlayer = $FlapSound
 @onready var collide_sound: AudioStreamPlayer = $CollideSound
 
@@ -330,8 +332,13 @@ func on_player_died(killzone_type: KillzoneType) -> void:
 	collision.process_mode = Node.PROCESS_MODE_DISABLED
 	collision.set_deferred("disabled", true)
 	
-	# Play sounds
-	death_sound.play()
+	# Pick the death sound based on how the bird died.
+	# Snow deaths are muffled in NORMAL mode. Giraffe deaths and all
+	# CLASSIC mode deaths use the original sound.
+	if killzone_type == KillzoneType.SNOW and not is_classic_mode:
+		snow_death_sound.play()
+	else:
+		death_sound.play()
 	
 	# Disable movement
 	enable_movement = false

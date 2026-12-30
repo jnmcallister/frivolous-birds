@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://daajos2gmdvfu"]
+[gd_scene load_steps=27 format=3 uid="uid://daajos2gmdvfu"]
 
 [ext_resource type="Script" uid="uid://ctni680jrjmne" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://c57maji1j8c1l" path="res://Scenes/player_explosion.tscn" id="3_6t5aa"]
@@ -7,7 +7,9 @@
 [ext_resource type="AudioStream" uid="uid://c6xnerik8hsq5" path="res://Assets/SFX/explosion-02.wav" id="5_fkybt"]
 [ext_resource type="AudioStream" uid="uid://dfn776cfryiwb" path="res://Assets/SFX/bird_death-01.wav" id="6_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://bxojq15jskis8" path="res://Assets/SFX/flap-01.wav" id="7_8erm5"]
+[ext_resource type="AudioStream" uid="uid://b6kh5360eehmt" path="res://Assets/SFX/explosion_muffled-02.wav" id="7_fd4e3"]
 [ext_resource type="AudioStream" uid="uid://ckldgu45fa1mw" path="res://Assets/SFX/flap-02.wav" id="8_f1ek2"]
+[ext_resource type="AudioStream" uid="uid://b2xq6pcfwx5sk" path="res://Assets/SFX/bird_death_muffled-01.wav" id="8_qqcod"]
 [ext_resource type="AudioStream" uid="uid://b5l56gptu5723" path="res://Assets/SFX/flap-03.wav" id="9_fd4e3"]
 [ext_resource type="AudioStream" uid="uid://dx114y4c10jys" path="res://Assets/SFX/bird_hit-01.wav" id="9_gymyn"]
 [ext_resource type="AudioStream" uid="uid://c17n4f76c5kwc" path="res://Assets/SFX/bird_hit-02.wav" id="10_pu2lt"]
@@ -95,6 +97,13 @@ stream_0/volume = 0.0
 stream_1/stream = ExtResource("6_x3wgy")
 stream_1/volume = 0.0
 
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_igrcy"]
+stream_count = 2
+stream_0/stream = ExtResource("7_fd4e3")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("8_qqcod")
+stream_1/volume = 0.0
+
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tx1dd"]
 playback_mode = 1
 random_pitch = 1.2
@@ -119,7 +128,6 @@ collision_layer = 2
 collision_mask = 7
 script = ExtResource("1_cvnsp")
 bird_sprite_frames = ExtResource("3_fkybt")
-flash_strength = 1.0
 respawn_hop_factor = 0.8
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
@@ -147,6 +155,11 @@ position = Vector2(0, -50)
 
 [node name="DeathSound" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamSynchronized_3smsa")
+volume_db = 6.0
+bus = &"sfx"
+
+[node name="SnowDeathSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamSynchronized_igrcy")
 volume_db = 6.0
 bus = &"sfx"
 
