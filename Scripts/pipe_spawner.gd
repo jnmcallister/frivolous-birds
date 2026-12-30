@@ -272,6 +272,22 @@ func remove_pipe(pipe_node: Node2D) -> void:
 	free_pipes.push_back(pipe_parent)
 
 
+# Removes every giraffe currently in the world (used when a player is revived).
+# Every active pipe is recycled the same way a pipe that left the screen is, so nothing is freed.
+func clear_pipes() -> void:
+	for pipe in all_pipes:
+		# Pipes already waiting in the queue are not on screen, so skip them
+		if free_pipes.has(pipe):
+			continue
+		
+		# remove_pipe() expects the PipeSegmentHolder (see the note on that function)
+		remove_pipe(pipe.get_node("PipeSegmentHolder"))
+	
+	# Start fresh with one new pipe right away. Without this the sky stays empty until the
+	# spawn timer fires. Delete this line if you want a longer empty stretch.
+	spawn_pipe()
+
+
 # Multiplies pipe speed and spawn rate after a player dies
 func multiply_pipe_speed() -> void:
 	# Increase pipe speed and spawn rate

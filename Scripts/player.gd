@@ -42,6 +42,7 @@ const TURKEY_LOCAL_POSITION: Vector2 = Vector2(0, -50) # Where the turkey sits i
 @export var flash_warning_time: float = 0.75 # During this many final seconds of immunity, the flashing slows down as a warning
 @export var flash_warning_interval: float = 0.16 # Seconds between switches during the warning
 @export var respawn_hop_factor: float = 0.6 # Fraction of a normal jump used for the hop on respawn
+@export var high_jump_factor: float = 1.8 # Multiplier on jump velocity for high_jump() (jump height grows with the square of this)
 
 # The values actually used while playing. Chosen from the lists above in on_game_start()
 var active_jump_velocity: float = JUMP_VELOCITY
@@ -267,6 +268,16 @@ func jump() -> void:
 	
 	# Shake camera
 	camera.shake_camera(player_jump_shake_intensity, player_jump_shake_time)
+
+
+# A much higher jump than normal. Used by the game manager to get the red bird out of the
+# way when it revives the green bird right below it.
+func high_jump() -> void:
+	# Normal jump first (sets velocity, plays the flap animation and sound)
+	jump()
+	
+	# Then make it stronger
+	velocity.y *= high_jump_factor
 
 
 # Called when player touches killzone

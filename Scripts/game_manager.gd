@@ -48,11 +48,18 @@ var player_death_time_slowdown: float = 0.05 # How fast should time move during 
 
 # ---- Respawn tuning (editable in the inspector on the GameManager node) ----
 @export var heart_delay: float = 3.0 # Seconds after a death before a heart is sent out
-@export var respawn_vertical_offset: float = 280.0 # How far above/below the alive bird the revived bird appears (px). Sprites are 192 px tall, so this must stay above ~200 or they visually overlap
+@export var respawn_vertical_offset: float = 280.0 # Preferred distance (px) above/below the alive bird. The real distance can be smaller when the floor or ceiling is close, but red is always above green
+@export var red_dodge_distance: float = 300.0 # If green is revived closer than this (px) to red, red does a high jump to get out of the way
 
 # Respawn placement safety
 const BIRD_HALF_HEIGHT: float = 50.0 # Half of the bird hitbox height (hitbox is 162 x 100)
-const RESPAWN_EDGE_MARGIN: float = 40.0 # Extra space kept between a revived bird and the floor/ceiling
+const RESPAWN_EDGE_MARGIN: float = 40.0 # Extra space kept between a revived bird and the ceiling
+# Space kept between the bottom of a revived bird and the floor (px) when there is room.
+# Giraffes cannot kill a revived bird (immunity) but the floor can, so it needs room to react.
+const RESPAWN_FLOOR_CLEARANCE: float = 150.0
+# Smallest vertical distance (px) allowed between the two birds at respawn. This is the
+# bird hitbox height, so the hitboxes just touch instead of overlapping.
+const MIN_BIRD_GAP: float = 100.0
 
 const PLAYER_1_JUMP_ACTION: String = "jumpP1"
 const PLAYER_2_JUMP_ACTION: String = "jumpP2"
@@ -260,32 +267,55 @@ func on_heart_collected(is_red_heart: bool) -> void:
 	dead_players -= 1
 	
 	# Bring the bird back next to the survivor
-	revived.respawn(get_respawn_position(is_red_heart, survivor))
+	var spawn_position: Vector2 = get_respawn_position(is_red_heart, survivor)
+	var distance: float = absf(spawn_position.y - survivor.global_position.y)
+	revived.respawn(spawn_position)
+	
+	# Red revived green and the two birds ended up close together:
+	# red does a high jump to get out of green's way
+	if not is_red_heart and distance < red_dodge_distance:
+		survivor.high_jump()
+	
+	# Remove every giraffe from the world (deferred, because this runs inside a physics callback).
+	# The spawner restarts with a fresh pipe, so the revived bird gets some breathing room.
+	pipe_spawner.call_deferred("clear_pipes")
 	
 	# Revert speed, music and death FX (the spawner, music manager and death FX listen to this)
 	player_respawned.emit(is_red_heart)
 
 
 # Chooses where a revived bird appears.
-# Red appears above the survivor and green below (matching the "player 1 is the top bird" rule).
-# If that spot is too close to the floor or ceiling, the opposite side is used instead.
+# Red ALWAYS appears above the survivor and green ALWAYS below, so the birds never swap
+# order (swapping caused buggy bird-on-bird collisions). If the preferred distance does not
+# fit, the distance is shrunk instead of switching sides.
 func get_respawn_position(revived_is_red: bool, survivor: player) -> Vector2:
-	# Negative y is up in Godot
-	var direction: float = -1.0 if revived_is_red else 1.0
+	var survivor_y: float = survivor.global_position.y
+	var spawn_y: float
 	
-	# Lowest and highest safe y for the center of a bird
-	var min_y: float = top_area.global_position.y + BIRD_HALF_HEIGHT + RESPAWN_EDGE_MARGIN
-	var max_y: float = floor_killzone.global_position.y - BIRD_HALF_HEIGHT - RESPAWN_EDGE_MARGIN
-	
-	# Try the preferred side first
-	var spawn_y: float = survivor.global_position.y + direction * respawn_vertical_offset
-	
-	# If it is out of the safe range, flip to the other side of the survivor
-	if spawn_y < min_y or spawn_y > max_y:
-		spawn_y = survivor.global_position.y - direction * respawn_vertical_offset
-	
-	# Last resort: clamp into the safe range
-	spawn_y = clampf(spawn_y, min_y, max_y)
+	if revived_is_red:
+		# Red goes above the survivor (negative y is up in Godot)
+		spawn_y = survivor_y - respawn_vertical_offset
+		
+		# Do not go above the ceiling area
+		var ceiling_y: float = top_area.global_position.y + BIRD_HALF_HEIGHT + RESPAWN_EDGE_MARGIN
+		spawn_y = maxf(spawn_y, ceiling_y)
+		
+		# Always stay above the survivor, even if the ceiling made the gap small
+		spawn_y = minf(spawn_y, survivor_y - MIN_BIRD_GAP)
+	else:
+		# Green goes below the survivor
+		spawn_y = survivor_y + respawn_vertical_offset
+		
+		# Keep some room above the floor, because the floor can still kill a revived bird
+		var floor_y: float = floor_killzone.global_position.y
+		spawn_y = minf(spawn_y, floor_y - BIRD_HALF_HEIGHT - RESPAWN_FLOOR_CLEARANCE)
+		
+		# Always stay below the survivor, even if the floor made the gap small
+		spawn_y = maxf(spawn_y, survivor_y + MIN_BIRD_GAP)
+		
+		# Last safety: never spawn inside the floor, even if that puts green slightly
+		# above a very low red bird (red is then shoved up and jumps, see on_heart_collected)
+		spawn_y = minf(spawn_y, floor_y - BIRD_HALF_HEIGHT - 5.0)
 	
 	return Vector2(survivor.global_position.x, spawn_y)
 
